@@ -175,7 +175,7 @@ ContiguousDataBlock ::= Ident '[' ContiguousIndexRangeExprList ']'
 
 ### Expressions
 	
-RelOp  ::= '<'$op | '>'$op | '<='$op | '>='$op  | '=='$op | '!='$op 
+RelOp  ::= '<' | '>' | '<=' | '>='  | '==' | '!=' 
 	
 RelationalExpression ::= Expression RelOp Expression
 
@@ -190,7 +190,7 @@ CastExpression ::= UnaryExpression |  '('  int ')' CastExpression | '('  scalar 
 
 UnaryExpression ::= Primary
 
-UnaryExpression ::= '-' Primary | 'sqrt'$ Primary
+UnaryExpression ::= '-' Primary | 'sqrt' Primary
 
 Primary ::= '(' Expression ')'
 

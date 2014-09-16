@@ -18,7 +18,7 @@ ImportProg ::= import STRINGLIT EOLs --use STRINGLIT for case sensitive file nam
 
 
 ### Declarations	 
-Modifiersopt$$Modifier ::= %Empty | Modifiers
+Modifiersopt ::= %Empty | Modifiers
 						 
 Modifiers ::= Modifier   | Modifiers Modifier
 
@@ -40,7 +40,7 @@ ArrayDec ::= Modifiersopt  ArrayKind Ident '[' DimensionList ']'
 
 ArrayKind$ArrayKind ::= static | temp  | local | distributed | served
 		
-DimensionList ::= Dimension | DimensionList ',' Dimensio
+DimensionList ::= Dimension | DimensionList ',' Dimension
 
 Dimension ::= Ident
 
@@ -52,7 +52,7 @@ SubIndexDec ::= subindex Ident of Ident
 
 Range ::= RangeVal ':' RangeVal
 
-RangeVal ::= INTLIT  | '-'$ INTLIT  |  Ident
+RangeVal ::= INTLIT  | '-' INTLIT  |  Ident
 
 
 
@@ -103,7 +103,7 @@ Statement ::= deallocate Ident AllocIndexListopt
 	
 AllocIndex ::= Ident | '*'
 	
-AllocIndexList ::= AllocIndex | AllocIndexList ',' $ AllocIndex
+AllocIndexList ::= AllocIndex | AllocIndexList ','  AllocIndex
 
 AllocIndexListopt ::= %empty | '[' AllocIndexList ']'
 	
@@ -131,7 +131,7 @@ Statement ::= collective Ident AssignOp Expression
 	
 Statement::= destroy Ident
 
-Statement ::= print$ Expression
+Statement ::= print Expression
 
 Statement ::= println Expression
 

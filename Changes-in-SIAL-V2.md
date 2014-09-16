@@ -11,4 +11,4 @@ This page describes the changes in Sial V2
 of the indices are expressions (int values), rather than index names, so we could say 'loc1[i:i+1, j:j+1]'
 or 'loc1[1:norb, 1:1].
 * **Expressions**.  Previously, expressions were limited in SIAL to binary expressions.  So to add together x, y, and z, one would need two lines of code:  `t = x + y`  followed by `r = t + z`.  Now it is possible to say r = x + y + z, and use parentheses, etc as one can do in most programming languages.  Operations where the result is a block remain exceptions.  Each operation that results in a block must specify the destination, so these operations remain limited to binary operations.
-* **Scalar valued blocks**.  
+* **Scalar valued blocks**.  Blocks of arrays that are all simple indices, and thus actually a single value are interchangeable with scalars everywhere except contraction and tensor expressions.  Thus, if `i`,`j`, and `k` are simple indices,  `b[i,j] * c[k]` is a contraction with result, `r[i,j,k]`. Not the multiplication of two scalars. 

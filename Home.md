@@ -119,11 +119,11 @@ Statement ::= create Ident
 	 
 Statement ::=  delete Ident 
 	
-Statement ::= put DataBlock AssignOp DataBlock
+Statement ::= put DataBlock AssignOp Expression
 	
 Statement ::=  get  DataBlock
 	
-Statement ::= prepare DataBlock  AssignOp DataBlock
+Statement ::= prepare DataBlock  AssignOp Expression
 	
 Statement ::= request DataBlock 
 	
